@@ -1,0 +1,12 @@
+name: hello_world
+description: A minimal agent that writes and runs a Python script.
+
+goal: |
+  Write a Python script that prints "Hello from Captio!" and run it.
+  Stop when the script executes successfully.
+
+tools:
+  - run_python
+
+model: claude-opus-4-6
+max_steps: 5

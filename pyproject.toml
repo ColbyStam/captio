@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "captio"
+version = "0.1.0"
+description = "Model-agnostic agent runtime"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "requests>=2.31.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0.0"]
+sandbox = ["docker>=7.0.0"]
+all = ["captio[mcp,sandbox]"]
+
+[project.scripts]
+captio = "captio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["captio*"]
